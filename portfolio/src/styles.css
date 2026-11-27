@@ -167,7 +167,7 @@ h2::before{
 .facts b{display:block;font-weight:600}
 .facts span{color:var(--muted);font-size:.95rem}
 
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(244px,1fr));gap:22px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(244px,100%),1fr));gap:22px}
 .skills>div{
   background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);
   border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);
@@ -193,7 +193,7 @@ h2::before{
 .cat{padding-top:54px}
 .cat h3{font-size:1.5rem;letter-spacing:-.01em}
 .cat>p{color:var(--muted);margin:6px 0 22px;max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px}
 .pc{
   position:relative;overflow:hidden;
   background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--line);
@@ -213,10 +213,10 @@ h2::before{
 .pc:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .pc:hover::before,.pc:hover::after{opacity:1}
 .pc h4{font:700 1.22rem "Bricolage Grotesque",sans-serif;margin:0;position:relative;z-index:1}
-.pc p{margin:0;color:var(--muted);font-size:1rem;position:relative;z-index:1}
+.pc p{margin:0;color:var(--muted);font-size:1rem;line-height:1.55;position:relative;z-index:1}
 .pc p.pm b{color:var(--ink)}
 .shots{display:flex;gap:8px;overflow-x:auto;position:relative;z-index:1}
-.shots img{height:132px;border-radius:10px;border:1px solid var(--line);flex:none}
+.shots img{height:132px;width:100%;max-width:240px;object-fit:cover;object-position:left top;border-radius:10px;border:1px solid var(--line);flex:none}
 .pc .links{margin-top:auto;display:flex;gap:16px;padding-top:6px;position:relative;z-index:1}
 .links a{margin-right:16px;font-weight:600;text-decoration:none}
 .links a:hover{text-decoration:underline}
@@ -224,6 +224,8 @@ h2::before{
 
 .tl{border-left:2px solid color-mix(in srgb,var(--accent) 42%,var(--line));padding-left:30px;max-width:740px}
 .tl>div{position:relative}
+.tl-item{margin-bottom:28px}
+.tl-item:last-child{margin-bottom:0}
 .tl>div::before{
   content:"";position:absolute;left:-37px;top:7px;width:14px;height:14px;border-radius:50%;
   background:var(--surface);border:3px solid var(--accent);
@@ -268,5 +270,18 @@ footer{padding:40px 0;color:var(--muted);font-size:.9rem;text-align:center}
   .hero{padding:64px 0 52px}
   nav ul{gap:12px}
   .stats{gap:24px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 18px}
+  section{padding:56px 0}
+  .hero h1{max-width:none;font-size:clamp(2.15rem,10vw,3rem)}
+  .hero p.lead{font-size:1.08rem;margin:18px 0 26px}
+  .stats{gap:18px 24px;margin-top:28px}
+  .stats b{font-size:1.3rem}
+  .btn{padding:12px 18px;margin-right:8px}
+  .pc{padding:20px}
+  .shots img{height:118px;max-width:210px}
+  .tl{padding-left:24px}
+  .tl>div::before{left:-31px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

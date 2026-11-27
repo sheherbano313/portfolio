@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
-import { CATEGORIES, CERTIFICATIONS, EXPERIENCE, LEARNING, PROFILE, PROJECTS, SEO, SKILLS, SOCIALS } from "./data";
+import { CATEGORIES, CERTIFICATIONS, EXPERIENCE, PROFILE, PROJECTS, SEO, SKILLS, SOCIALS } from "./data";
 import type { Project, Seo } from "./types";
 
 const SECTIONS = ["about", "skills", "projects", "experience", "education", "certifications", "contact"];
@@ -126,7 +126,7 @@ function ProjectCard({ p }: { p: Project }) {
       <Chips items={p.tech} />
       <div className="links">
         {p.github && <a href={p.github}>GitHub</a>}
-        {p.demo && <a href={p.demo}>Demo</a>}
+        {p.demo && <a href={p.demo}>YouTube Demo</a>}
       </div>
     </article>
   );
@@ -184,7 +184,7 @@ export default function App() {
         <section className="hero">
           <div className="wrap hero-inner">
             <div className="hero-text">
-              <span className="status"><span className="dot" />Open to entry-level AI/ML roles</span>
+              <span className="status"><span className="dot" />Open to entry-level AI/ML &amp; automation roles</span>
               <p className="kicker">{P.kicker}</p>
               <h1>{P.headline}</h1>
               <p className="lead">{P.intro}</p>
@@ -194,11 +194,12 @@ export default function App() {
                 {hasCv && <a className="btn ghost" href={P.cv} download>Download CV</a>}
                 <a className="btn ghost" href={P.github}>GitHub</a>
                 <a className="btn ghost" href={P.linkedin}>LinkedIn</a>
+                <a className="btn ghost" href={P.youtube}>YouTube Demo</a>
               </div>
               <ul className="stats">
-                <li><b>{P.cgpa}/4.00</b><span>CGPA</span></li>
                 <li><b>{PROJECTS.length}</b><span>Projects</span></li>
-                <li><b>RAG · NLP</b><span>Focus areas</span></li>
+                <li><b>2</b><span>RAG builds</span></li>
+                <li><b>n8n</b><span>Automation</span></li>
               </ul>
             </div>
             <div className="hero-art" aria-hidden="true">
@@ -215,7 +216,7 @@ export default function App() {
             <div className="about">
               <div>{P.about.map((t) => <p key={t}>{t}</p>)}</div>
               <ul className="facts">
-                <li><b>{P.degree}</b><span>{P.university}, {P.graduated}, CGPA {P.cgpa}</span></li>
+                <li><b>{P.degree}</b><span>{P.university}, {P.graduated}</span></li>
                 <li><b>Looking for</b><span>{P.looking}</span></li>
                 <li><b>Based in</b><span>{P.location}</span></li>
               </ul>
@@ -231,8 +232,6 @@ export default function App() {
                 <div key={group}><h3>{group}</h3><Chips items={items} /></div>
               ))}
             </div>
-            <h3 style={{ margin: "36px 0 12px", fontSize: "1.05rem" }}>Interests &amp; currently exploring</h3>
-            <Chips items={LEARNING} />
           </div>
         </section>
 
@@ -262,7 +261,7 @@ export default function App() {
             <h2>Experience</h2>
             <div className="tl">
               {EXPERIENCE.map((j) => (
-                <div key={j.role} style={{ marginBottom: 28 }}>
+                <div key={j.role} className="tl-item">
                   <h3>{j.role}</h3>
                   <p className="when"><Rich text={j.when} /></p>
                   <ul>{j.points.map((t) => <li key={t}><Rich text={t} /></li>)}</ul>
@@ -280,7 +279,6 @@ export default function App() {
               <h3>{P.university}</h3>
               <p className="when">{P.degree} | Graduated {P.graduated} | CGPA {P.cgpa}</p>
               <p><b>Relevant coursework:</b> {P.coursework}</p>
-              <p><b>Final-year project:</b> HakimAI, an AI-powered medicinal plant information and recommendation app for Gilgit-Baltistan.</p>
             </div>
           </div>
         </section>
@@ -297,13 +295,13 @@ export default function App() {
         <section id="contact">
           <div className="wrap contact">
             <h2>Contact</h2>
-            <p>I'm currently looking for entry-level opportunities in AI/ML, Data Science, Python, and AI Engineering, as well as practical freelance projects.</p>
+            <p>I'm currently looking for entry-level opportunities in AI/ML, Python, Data Science, and AI Automation, as well as practical freelance projects.</p>
             {P.email
               ? <a className="btn primary" href={`mailto:${P.email}`}>Email me</a>
               : <a className="btn primary" href="#contact">Email <span className="todo">[add email]</span></a>}
-            <a className="btn ghost" href={`tel:${P.phone.replace(/[^+\d]/g, "")}`}>Call</a>
             <a className="btn ghost" href={P.linkedin}>LinkedIn</a>
             <a className="btn ghost" href={P.github}>GitHub</a>
+            <a className="btn ghost" href={P.youtube}>YouTube Demo</a>
             {hasCv && <a className="btn ghost" href={P.cv} download>Download CV</a>}
           </div>
         </section>
