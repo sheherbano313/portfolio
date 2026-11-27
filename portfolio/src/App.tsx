@@ -126,7 +126,7 @@ function ProjectCard({ p }: { p: Project }) {
       <Chips items={p.tech} />
       <div className="links">
         {p.github && <a href={p.github}>GitHub</a>}
-        {p.demo && <a href={p.demo}>Live demo</a>}
+        {p.demo && <a href={p.demo}>Demo</a>}
       </div>
     </article>
   );

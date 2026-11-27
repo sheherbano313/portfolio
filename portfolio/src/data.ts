@@ -46,6 +46,7 @@ export const SEO: Seo = {
 export const CATEGORIES: Category[] = [
   { id: "ml", name: "Machine Learning", blurb: "Classification, regression, model training, and evaluation." },
   { id: "genai", name: "Generative AI & RAG", blurb: "Retrieval-augmented generation and language-model applications." },
+  { id: "automation", name: "Automation & n8n", blurb: "Workflow automation with n8n, APIs, Google Workspace, and JavaScript." },
   { id: "ds", name: "Data Science", blurb: "Data cleaning, exploration, and practical analysis in Python." },
   { id: "ai", name: "AI & NLP", blurb: "AI applications, pattern recognition, and intelligent systems." },
 ];
@@ -89,6 +90,27 @@ export const PROJECTS: Project[] = [
     desc: "Python AI exercises from my SoftGrowTech internship, covering classification, pattern recognition, decision-making, and recommendation techniques, organised on GitHub.",
     tech: ["Python"],
     github: "https://github.com/sheherbano313/SoftGrowTech-AI",
+  },
+  {
+    cat: "genai",
+    title: "FreshCart RAG Support Drafting Workflow",
+    desc: "A working RAG prototype for FreshCart customer support. I built the FastAPI retrieval service, a FAISS index over historical support tickets, and exported n8n workflows that accept a customer message, retrieve relevant tickets, and return a JSON reply draft from a local Qwen2.5 model through Ollama. I also added an error-logging workflow, functional evaluation notes, and setup documentation. The repository clearly marks the project as a prototype that still needs testing before real-world use.",
+    tech: ["Python", "FastAPI", "FAISS", "Sentence Transformers", "n8n", "Ollama", "Qwen2.5", "REST APIs"],
+    github: "https://github.com/sheherbano313/Ezitech-AI-Internship",
+    demo: "https://www.youtube.com/watch?v=8hIgsH4I63k",
+    shots: ["https://i.ytimg.com/vi/8hIgsH4I63k/hqdefault.jpg"],
+  },
+  {
+    cat: "automation",
+    title: "Internlytic — Internship Operations Automation",
+    desc: "Two n8n workflows I built for internship operations. The deadline reminder reads Google Sheets, filters active interns with pending reminders, sends Gmail notifications, and updates reminder status. The certificate eligibility workflow validates required fields and task or project completion with JavaScript, then writes eligibility results and audit logs back to Google Sheets. The repository includes the exported workflow JSON files and execution screenshots.",
+    tech: ["n8n", "JavaScript", "Google Sheets", "Gmail", "Workflow Automation"],
+    github: "https://github.com/sheherbano313/n8n_Project",
+    shots: [
+      "https://raw.githubusercontent.com/sheherbano313/n8n_Project/main/ScreenShot/email.png",
+      "https://raw.githubusercontent.com/sheherbano313/n8n_Project/main/ScreenShot/admin_notification.png",
+      "https://raw.githubusercontent.com/sheherbano313/n8n_Project/main/ScreenShot/execution_log.png",
+    ],
   },
 ];
 

@@ -1,4 +1,4 @@
-export type CategoryId = "ds" | "ml" | "ai" | "genai";
+export type CategoryId = "ds" | "ml" | "ai" | "genai" | "automation";
 
 export interface Category {
   id: CategoryId;
